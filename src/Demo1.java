@@ -1,4 +1,8 @@
 import java.io.File;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.Date;
 import java.util.regex.Pattern;
 
@@ -52,5 +56,12 @@ public class Demo1 {
         System.out.println("====获取最后修改时间====");
         //System.out.println(file1.lastModified());
         long time = file1.lastModified();
+        //利用时间类转化为可视日期
+        LocalDateTime localDateTime = LocalDateTime.ofInstant(Instant.ofEpochMilli(time), ZoneId.systemDefault());
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("yyyy年MM月dd日HH时mm分ss秒 EE a");
+        String str = dtf.format(localDateTime);
+        System.out.println(str);
+
+
     }
 }
